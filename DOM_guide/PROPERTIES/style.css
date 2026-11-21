@@ -1,0 +1,23 @@
+*{
+    background-color: pink;
+
+}
+
+h3:hover{
+    color: green;
+}
+
+button{
+    background-color: cyan;
+}
+
+.para{
+    color: whitesmoke;
+    background-color: yellowgreen;
+    background-color: yellowgreen;
+
+}
+
+.box{
+    border: 1px solid black;
+}

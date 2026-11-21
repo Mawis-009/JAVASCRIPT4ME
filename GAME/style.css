@@ -1,0 +1,77 @@
+*{
+    margin: 0px; 
+    padding: 0px;
+    text-align: center;
+}
+
+
+#heading{
+    text-align: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: greenyellow;
+    height: 5rem;
+    line-height: 5rem;
+
+}   
+
+.choice{
+    height: 300px;
+    width: 300px;
+    background-color: grey;
+    display:flex;  /* it help to move freely */
+    justify-content: center; /*it help to align horizontally */
+    align-items: center; /*it help to aling vertically*/
+
+}
+
+.choice:hover{
+    opacity: 50%;
+}
+
+.choices{
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+
+}
+
+
+.scoreBoard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    margin-top: 40px;
+}
+
+.score {
+    text-align: center;
+}
+
+.score p:first-child {
+    font-size: 50px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.score p:last-child {
+    font-size: 20px;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+.msgContainer {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+#msg {
+    background-color: black;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+}

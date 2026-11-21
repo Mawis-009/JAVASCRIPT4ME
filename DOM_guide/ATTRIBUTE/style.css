@@ -1,0 +1,9 @@
+*{
+    background-color: pink;
+}
+
+#box{
+    height: 100px;
+    width: 100px;
+    background-color: aqua;
+}

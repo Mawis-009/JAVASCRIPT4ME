@@ -1,0 +1,30 @@
+.boxes{
+    display: flex;
+}
+
+#box1{
+    width: 50%;
+    height: 100vh;
+    border: 1px solid rgb(0, 0, 0);
+    text-align: center;
+    align-content: center;
+}
+
+#box2{
+    width: 50%;
+    height: 100vh;
+    border: 1px solid rgb(0, 0, 0);
+    text-align: center;
+    align-content: center;
+
+}
+
+.dark{
+    background-color: black;
+    color: white;
+}
+
+.light{
+    background-color: white;
+    color: black;
+}

@@ -1,0 +1,20 @@
+#countLabel{
+    display: block;
+    text-align: center;
+    font-size: 8em;
+    font-family: sans-serif;
+}
+
+#btnContainer{
+    text-align: center;
+}
+
+.btn{
+    cursor: pointer;
+    font-size:2em;
+    background-color: cyan;
+}
+
+.btn:hover{
+    background-color: green;
+}
