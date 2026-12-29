@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JS Challenge</title>
+</head>
+
+<body>
+
+    <h1 id="title">JS Challenge</h1>
+    <h2>7 Days of JS Challenge</h2>
+    <h3 id="year">2026</h3>
+    <p id="date"></p>
+
+    <ul id="challenges">
+        <li>Python Challenge Done</li>
+        <li>JavaScript Challenge Ongoing</li>
+        <li>React Challenge Coming</li>
+        <li>Full Stack Challenge Coming</li>
+        <li>Data Analysis Challenge Coming</li>
+        <li>React Native Challenge Coming</li>
+        <li>Machine Learning Challenge Coming</li>
+    </ul>
+
+    <script>
+        let year = document.getElementById("year");
+        let date = document.getElementById("date");
+        let challenges = document.querySelectorAll("li");
+
+        function randomColor() {
+            return "#" + Math.floor(Math.random() * 16777215)
+                .toString(16).padStart(6, "0");
+        }
+
+        // Change year color every second
+        setInterval(() => {
+            year.style.color = randomColor();
+        }, 1000);
+
+        // Change date background color every second
+        setInterval(() => {
+            date.style.backgroundColor = randomColor();
+        }, 1000);
+
+        // Display current date and time
+        function showDate() {
+            date.innerHTML = new Date().toLocaleString();
+        }
+
+        showDate();
+        setInterval(showDate, 1000);
+
+        // Apply challenge status colors
+        challenges.forEach(item => {
+            if (item.innerHTML.includes("Done")) {
+                item.style.backgroundColor = "green";
+            }
+            else if (item.innerHTML.includes("Ongoing")) {
+                item.style.backgroundColor = "yellow";
+            }
+            else {
+                item.style.backgroundColor = "red";
+            }
+
+            item.style.padding = "10px";
+            item.style.margin = "5px";
+        });
+    </script>
+
+</body>
+
+</html>

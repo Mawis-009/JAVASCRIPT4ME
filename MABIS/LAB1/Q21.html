@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <script>
+        function getWeekendDate(date) {
+            let d = new Date(date);
+            let day = d.getDay();
+
+            let saturday = new Date(d);
+            saturday.setDate(d.getDate() + (6 - day));
+
+            let sunday = new Date(saturday);
+            sunday.setDate(saturday.getDate() + 1);
+
+            return "Saturday: " + saturday.toDateString() +
+                "<br>Sunday: " + sunday.toDateString();
+        }
+
+        let date = prompt("Enter a date (YYYY-MM-DD):");
+        document.write(getWeekendDate(date));
+    </script>
+</body>
+
+</html>

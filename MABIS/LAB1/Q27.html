@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Q29</title>
+</head>
+
+<body>
+    <div class="container">
+        <p id="p1">The young artist painted quietly by the window.</p>
+        <p id="p2">The detective stared closely at the mysterious clue.</p>
+        <p id="p3">The traveller had walked across many distant lands.</p>
+        <p id="p4">A stranger stood silently outside the old gate.</p>
+    </div>
+
+    <script>
+        // 1. Get the first paragraph using querySelector
+        const para1 = document.querySelector('p');
+        console.log(para1);
+
+        // 2. Get all paragraphs using getElementsByTagName
+        const para2 = document.getElementsByTagName('p');
+        console.log(para2);
+
+        // 3. Get each paragraph individually by ID
+        const para3 = document.getElementById('p1');
+        console.log(para3);
+
+        const para4 = document.getElementById('p2');
+        console.log(para4);
+
+        const para5 = document.getElementById('p3');
+        console.log(para5);
+
+        const para6 = document.getElementById('p4');
+        console.log(para6);
+
+        // 4. Get all paragraphs as a NodeList using querySelectorAll
+        const list = document.querySelectorAll('p');
+        console.log(list);
+
+        // 5. Loop through the NodeList and print each paragraph's text
+        for (let i = 0; i < list.length; i++) {
+            console.log(list[i].textContent);
+        }
+
+        // 6. Modify content, attributes, and styles
+        list[3].textContent = "Fourth Paragraph";
+        list[1].setAttribute('id', 'para2');
+        list[2].setAttribute('class', 'para3');
+        list[0].style.color = 'blue';
+    </script>
+</body>
+
+</html>

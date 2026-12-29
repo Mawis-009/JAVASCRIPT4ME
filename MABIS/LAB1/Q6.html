@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="date" id="date">
+    <span id="msg"></span>
+    <script>
+        
+        let dateInput = document.querySelector("#date");
+        let msg = document.querySelector("#msg");
+
+        dateInput.addEventListener("input",function(){
+                let date2 = new Date();
+                let Bday = new Date(dateInput.value);
+                let age = Math.floor((date2 - Bday)/(1000*60*60*24*365));
+
+                console.log("your age is ", age);
+                msg.textContent = "your age is " + age;
+        });
+
+        
+
+
+
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even and Odd Numbers</title>
+</head>
+
+<body>
+    <div class="container">
+
+    </div>
+
+    <script>
+        let container = document.querySelector(".container");
+
+        for (let i = 0; i <= 100; i++) {
+            let div = document.createElement("div");
+            div.textContent = i;
+
+            if (i % 2 == 0) {
+                div.style.backgroundColor = "green";
+            }
+            else {
+                div.style.backgroundColor = "yellow";
+            }
+
+            div.style.display = "inline-block";
+            div.style.padding = "10px";
+            div.style.margin = "5px";
+
+            container.append(div);
+        }
+
+    </script>
+</body>
+
+</html>

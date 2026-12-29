@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate / Clone Rows via JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #000;
+            color: #fff;
+            padding: 12px 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .table-wrapper {
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            font-size: 13px;
+            color: #333;
+        }
+
+        select,
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .btn-delete {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background-color: #c9302c;
+        }
+
+        .btn-add {
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-add:hover {
+            background-color: #138496;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">Duplicate / Clone Rows via JavaScript</div>
+        <div class="table-wrapper">
+            <table id="productTable">
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">SN</th>
+                        <th style="width: 45%;">Product</th>
+                        <th style="width: 37%;">Price</th>
+                        <th style="width: 10%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td class="sn">1</td>
+                        <td>
+                            <select name="product[]">
+                                <option value="">Select Product</option>
+                                <option value="laptop">Laptop</option>
+                                <option value="mouse">Mouse</option>
+                                <option value="keyboard">Keyboard</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="number" name="price[]" placeholder="Enter Price">
+                        </td>
+                        <td>
+                            <button type="button" class="btn-delete" onclick="removeRow(this)">🗑️</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <button type="button" class="btn-add" onclick="addRow()">Add New</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to update Serial Numbers (SN) dynamically
+        function updateSerialNumbers() {
+            const rows = document.querySelectorAll("#tableBody tr");
+            rows.forEach((row, index) => {
+                row.querySelector(".sn").textContent = index + 1;
+            });
+        }
+
+        // a. Add new row as the last row by cloning
+        function addRow() {
+            const tableBody = document.getElementById("tableBody");
+            const firstRow = tableBody.querySelector("tr");
+
+            // Clone the first row along with all its child elements
+            const newRow = firstRow.cloneNode(true);
+
+            // Reset input and select values in the cloned row
+            newRow.querySelector("select").selectedIndex = 0;
+            newRow.querySelector("input").value = "";
+
+            // Append the cloned row as the last row in the table body
+            tableBody.appendChild(newRow);
+
+            // Update SN column
+            updateSerialNumbers();
+        }
+
+        // b. Remove related row from DOM when trash icon is clicked
+        function removeRow(button) {
+            const tableBody = document.getElementById("tableBody");
+
+            // Prevent deleting the last remaining row so there is always a template to clone
+            if (tableBody.rows.length > 1) {
+                const rowToRemove = button.closest("tr");
+                rowToRemove.remove();
+
+                // Re-order SN column after deletion
+                updateSerialNumbers();
+            } else {
+                alert("At least one row must remain in the table.");
+            }
+        }
+    </script>
+
+</body>
+
+</html>

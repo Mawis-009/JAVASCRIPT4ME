@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .container div {
+            padding: 10px;
+            border: 1px solid black;
+            text-align: center;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="container">
+    </div>
+
+    <script>
+        const countries = [
+            "Nepal", "India", "China", "Japan", "South Korea",
+            "North Korea", "Thailand", "Malaysia", "Singapore", "Indonesia",
+            "Pakistan", "Bangladesh", "Sri Lanka", "Bhutan", "Maldives",
+            "Afghanistan", "United States", "Canada", "Mexico", "Brazil",
+            "Argentina", "Chile", "Peru", "Colombia", "United Kingdom",
+            "France", "Germany", "Italy", "Spain", "Portugal",
+            "Netherlands", "Belgium", "Switzerland", "Austria", "Russia",
+            "Ukraine", "Australia", "New Zealand", "Egypt", "South Africa",
+            "Nigeria", "Kenya", "Morocco", "Turkey", "Saudi Arabia",
+            "United Arab Emirates", "Qatar", "Iran", "Iraq", "Greece"
+        ];
+        let container = document.querySelector(".container");
+
+        for (let i = 0; i < countries.length; i++) {
+            let box = document.createElement("div");
+            box.textContent = countries[i];
+            container.appendChild(box);
+        }
+    </script>
+</body>
+
+</html>

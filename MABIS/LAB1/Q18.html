@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <input id="d1" type="date">
+    <input id="d2" type="date">
+    <button onclick="dateDiff()">Find Difference</button>
+
+    <p id="output"></p>
+
+    <script>
+        function dateDiff() {
+            let d1 = new Date(document.getElementById("d1").value);
+            let d2 = new Date(document.getElementById("d2").value);
+            let diff = Math.abs(d2 - d1) / (1000 * 60 * 60 * 24);
+            document.getElementById("output").innerHTML = diff + " days";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Cookie Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input {
+            padding: 5px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 50%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>JavaScript Cookie Manager</h2>
+
+    <!-- a. Accept Key and Value and store into cookie -->
+    <div class="section">
+        <h3>a. Set Cookie</h3>
+        <input type="text" id="setKey" placeholder="Enter Key">
+        <input type="text" id="setValue" placeholder="Enter Value">
+        <button onclick="setCookie()">Store Cookie</button>
+    </div>
+
+    <!-- b. Read cookie according to key -->
+    <div class="section">
+        <h3>b. Read Cookie</h3>
+        <input type="text" id="readKey" placeholder="Enter Key to Read">
+        <button onclick="readCookie()">Read Cookie</button>
+        <p id="readOutput"></p>
+    </div>
+
+    <!-- c. Display all cookies in tabular format -->
+    <div class="section">
+        <h3>c. Display All Cookies</h3>
+        <button onclick="displayAllCookies()">Refresh Table</button>
+        <div id="tableContainer"></div>
+    </div>
+
+    <!-- d. Delete cookie according to key -->
+    <div class="section">
+        <h3>d. Delete Specific Cookie</h3>
+        <input type="text" id="deleteKey" placeholder="Enter Key to Delete">
+        <button onclick="deleteCookie()">Delete Cookie</button>
+    </div>
+
+    <!-- e. Delete all cookies -->
+    <div class="section">
+        <h3>e. Delete All Cookies</h3>
+        <button onclick="deleteAllCookies()">Delete All Cookies</button>
+    </div>
+
+    <script>
+        // a. Store Key and Value into cookie
+        function setCookie() {
+            const key = document.getElementById("setKey").value.trim();
+            const value = document.getElementById("setValue").value.trim();
+
+            if (key === "" || value === "") {
+                alert("Please enter both key and value.");
+                return;
+            }
+
+            // Set cookie with path=/ so it is accessible across the site
+            document.cookie = `${encodeURIComponent(key)}=${encodeURIComponent(value)}; path=/`;
+            alert(`Cookie "${key}" saved!`);
+
+            document.getElementById("setKey").value = "";
+            document.getElementById("setValue").value = "";
+            displayAllCookies();
+        }
+
+        // b. Read cookie according to key entered by user
+        function readCookie() {
+            const searchKey = document.getElementById("readKey").value.trim();
+            const output = document.getElementById("readOutput");
+
+            if (searchKey === "") {
+                output.textContent = "Please enter a key.";
+                return;
+            }
+
+            const cookies = document.cookie.split("; ");
+            for (let cookie of cookies) {
+                const [key, value] = cookie.split("=");
+                if (decodeURIComponent(key) === searchKey) {
+                    output.textContent = `Value for "${searchKey}": ${decodeURIComponent(value)}`;
+                    return;
+                }
+            }
+            output.textContent = `Cookie with key "${searchKey}" not found.`;
+        }
+
+        // c. Display all cookies in tabular format (Key : Value)
+        function displayAllCookies() {
+            const container = document.getElementById("tableContainer");
+            const rawCookies = document.cookie;
+
+            if (!rawCookies) {
+                container.innerHTML = "<p>No cookies stored.</p>";
+                return;
+            }
+
+            const cookies = rawCookies.split("; ");
+            let tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Key</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            cookies.forEach(cookie => {
+                const [key, value] = cookie.split("=");
+                tableHTML += `
+                    <tr>
+                        <td>${decodeURIComponent(key)}</td>
+                        <td>${decodeURIComponent(value || "")}</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `</tbody></table>`;
+            container.innerHTML = tableHTML;
+        }
+
+        // d. Delete cookie according to key entered by user
+        function deleteCookie() {
+            const delKey = document.getElementById("deleteKey").value.trim();
+
+            if (delKey === "") {
+                alert("Please enter a key to delete.");
+                return;
+            }
+
+            // Setting an expiration date in the past deletes the cookie
+            document.cookie = `${encodeURIComponent(delKey)}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
+            alert(`Cookie "${delKey}" deleted (if it existed).`);
+
+            document.getElementById("deleteKey").value = "";
+            displayAllCookies();
+        }
+
+        // e. Delete all cookies
+        function deleteAllCookies() {
+            const rawCookies = document.cookie;
+            if (!rawCookies) {
+                alert("No cookies to delete.");
+                return;
+            }
+
+            const cookies = rawCookies.split("; ");
+            for (let cookie of cookies) {
+                const key = cookie.split("=")[0];
+                document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
+            }
+
+            alert("All cookies have been deleted.");
+            displayAllCookies();
+        }
+
+        // Load table on page start
+        window.onload = displayAllCookies;
+    </script>
+
+</body>
+
+</html>

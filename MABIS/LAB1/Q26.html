@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <input id="text" type="text" placeholder="Enter text">
+    <button onclick="frequentWords()">Find Words</button>
+    <p id="output"></p>
+
+    <script>
+        function frequentWords() {
+            let str = document.getElementById("text").value.trim();
+            let words = str.toLowerCase().split(/\s+/);
+            let freq = {};
+
+            words.forEach(w => {
+                if (w) freq[w] = (freq[w] || 0) + 1;
+            });
+
+            let sorted = Object.entries(freq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+
+            // Format the [word, count] pairs into a readable string
+            let result = sorted.map(item => `${item[0]}: ${item[1]}`).join(", <br>");
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+</body>
+
+</html>

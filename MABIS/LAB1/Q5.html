@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let date = new Date();
+
+        console.log(date);
+        console.log(date.getDay());
+        console.log(date.getHours());
+
+        //mm-dd-yy
+        let year = date.getFullYear();
+        let month = date.getMonth() + 1;
+        let day = date.getDate();
+
+        console.log(month + "/" + day + "/" + year);
+        console.log(month + "-" + day + "-" + year);
+        console.log(month + "-" + day + "-" + year);
+        console.log(day + "/" + month + "/" + year);
+
+        //in word:
+
+
+        let result = date.toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+        console.log(result);
+
+    </script>
+</body>
+
+</html>

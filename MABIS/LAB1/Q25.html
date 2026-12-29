@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Person Account</title>
+</head>
+
+<body>
+    <script>
+        let personAccount = {
+            firstName: "aristo",
+            lastName: "crat",
+
+            incomes: [
+                { amount: 10000, description: 'salary' },
+                { amount: 2500, description: 'sideHusle' },
+                { amount: 1000, description: 'gift' },
+            ],
+
+            expenses: [
+                { amount: 4000, description: "Groceries" },
+                { amount: 1000, description: "Transportation" },
+                { amount: 800, description: "Electricity Bill" }
+            ],
+
+            totalIncome: function () {
+                let total = 0;
+
+                for (let inPart of this.incomes) {
+                    total += inPart.amount;
+                }
+
+                console.log("total income : ", total);
+                return total;
+            },
+
+            totalExpense: function () {
+                let total = 0;
+
+                for (let outPart of this.expenses) {
+                    total += outPart.amount;
+                }
+
+                console.log("total expenses : ", total);
+                return total;
+            },
+
+            accountInfo: function () {
+                console.log("First Name : ", this.firstName);
+                console.log("Last Name : ", this.lastName);
+
+                this.totalIncome();
+                this.totalExpense();
+            },
+
+            addIncome: function (amt, des) {
+                this.incomes.push({
+                    amount: amt,
+                    description: des
+                });
+            },
+
+            addExpense: function (amt, des) {
+                this.expenses.push({
+                    amount: amt,
+                    description: des
+                });
+            },
+
+            accountBalance: function () {
+                let balance = this.totalIncome() - this.totalExpense();
+
+                console.log("final balance is : ", balance);
+            },
+
+            everyFunCall: function () {
+                this.accountInfo();
+                this.accountBalance();
+            }
+
+        };
+
+        personAccount.everyFunCall();
+
+    </script>
+</body>
+
+</html>

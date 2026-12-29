@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>q3</title>
+</head>
+<body>
+    <!-- <input type="text" placeholder="string"> -->
+    <script>
+        // let inputt = document.querySelector("input");
+        let strr = "hello";
+        console.log("string : hello");
+        function checkVowel(para){
+            //spliting each char by loop
+            for(let ch of strr.toUpperCase()){
+                vowel = ['A', 'E', 'I', 'O', 'U'];   
+                for(let v of vowel){
+                    if(ch==v){
+                        console.log(ch, " is vowel");
+                    }
+                }
+                
+            }
+        }
+        checkVowel(strr);
+        
+    </script>
+</body>
+</html>

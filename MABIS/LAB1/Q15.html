@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let color = ['blue', 'green','orange', 'violet', 'indigo'];
+        let o = ['th', 'st', 'nd', 'rd'];
+
+        console.log(color.sort());
+        let sortColor = color.sort();
+        let index = 1;
+
+        
+        for(let i=0; i<color.length; i++){
+            switch(i+1){
+                case 1:{
+                    console.log(index+o[1],"choice is", sortColor[i]);
+                    index++;
+                    break;
+                }
+                case 2:{
+                    console.log(index+o[2], "choice is ", sortColor[i]);
+                    index++;
+                    break;
+                }
+                case 3:{
+                    console.log(index+o[3], "choice is ", sortColor[i]);
+                    index++;
+                    break;
+                }
+                default:{
+                    console.log(index+o[0], "choice is ", sortColor[i]);
+                    index++;
+                    break;
+                }
+
+            }
+
+        }
+    </script>
+</body>
+</html>

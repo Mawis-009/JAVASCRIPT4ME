@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <script>
+        let n = parseInt(prompt("Enter the number of integers:"));
+        let numbers = [];
+
+        for (let i = 0; i < n; i++) {
+            numbers[i] = parseInt(prompt("Enter integer " + (i + 1) + ":"));
+        }
+
+        let larger = numbers[0];
+
+        for (let i = 1; i < n; i++) {
+            if (numbers[i] > larger) {
+                larger = numbers[i];
+            }
+        }
+
+        document.write("Largest number: " + larger);
+    </script>
+</body>
+
+</html>

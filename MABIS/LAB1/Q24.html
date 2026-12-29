@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body bgcolor="black">
+    <script>
+        const dog = {
+
+        }
+
+        console.log(dog);
+
+        dog.name = "tommy";
+        dog.legs = 4;
+        dog.color = "green";
+        dog.age = 2;
+
+        dog.bark = () => {
+            console.log("woof woof");
+        }
+
+
+        dog.name;
+        dog.breed = "husky";
+        console.log(dog.breed);
+
+        // you can modify by just selecting
+        dog.getDogInfo = function () {
+            console.log(dog);
+        }
+
+        dog.getDogInfo();
+
+    </script>
+</body>
+
+</html>

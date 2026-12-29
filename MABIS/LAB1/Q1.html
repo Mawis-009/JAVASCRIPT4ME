@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Reverse a Number</title>
+</head>
+
+<body>
+
+    <script>
+        function reverseNumber(num) {
+            let length = num.toString().length;
+            let rev = 0;
+
+            for (let i = 0; i < length; i++) {
+                let rem = num % 10;
+                rev = rev * 10 + rem;
+                num = Math.floor(num / 10);
+            }
+
+            return rev;
+        }
+
+        let num = 1234;
+
+        console.log("Original Number: " + num + "\nReversed Number: " + reverseNumber(num));
+    </script>
+
+</body>
+
+</html>

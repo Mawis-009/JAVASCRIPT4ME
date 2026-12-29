@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Paragraph & Page Styling Events</title>
+    <style>
+        /* Optional basic styling to match the button layout */
+        button {
+            padding: 10px 15px;
+            margin: 5px 2px;
+            border: 1px solid #333;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #para {
+            font-size: 12pt;
+            padding: 15px;
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Buttons for each required event -->
+    <button onclick="changeBg()" style="background-color: #2b78e4; color: white;">Change Background</button>
+    <button onclick="changeParaBg()" style="background-color: #ffe599;">Change Paragraph Background</button>
+    <button onclick="hidePara()" style="background-color: #f1c232;">Hide Paragraph</button>
+    <button onclick="showPara()" style="background-color: #6aa84f; color: white;">Show Paragraph</button>
+    <button onclick="increaseFont()" style="background-color: #674ea7; color: white;">Increase font Size by 2pt</button>
+    <button onclick="decreaseFont()" style="background-color: #00b050; color: white;">Decrease font Size by 2pt</button>
+    <button onclick="resetFont()" style="background-color: #ff0000; color: white;">Reset font into 12 pt</button>
+    <button onclick="changeTextColor()" style="background-color: #1c4587; color: white;">Change Text Color</button>
+
+    <!-- Target Paragraph -->
+    <p id="para">
+        This is a sample paragraph. Click the buttons above to change my background, visibility, font size, or text
+        color!
+    </p>
+
+    <script>
+        // Store the paragraph element and initial font size
+        const para = document.getElementById("para");
+        let currentFontSize = 12;
+
+        // 1. Change page background color
+        function changeBg() {
+            document.body.style.backgroundColor = "lightblue";
+        }
+
+        // 2. Change paragraph background color
+        function changeParaBg() {
+            para.style.backgroundColor = "lightyellow";
+        }
+
+        // 3. Hide the paragraph
+        function hidePara() {
+            para.style.display = "none";
+        }
+
+        // 4. Show the paragraph
+        function showPara() {
+            para.style.display = "block";
+        }
+
+        // 5. Increase font size by 2pt
+        function increaseFont() {
+            currentFontSize += 2;
+            para.style.fontSize = currentFontSize + "pt";
+        }
+
+        // 6. Decrease font size by 2pt
+        function decreaseFont() {
+            if (currentFontSize > 4) { // Prevents font from becoming unreadable
+                currentFontSize -= 2;
+                para.style.fontSize = currentFontSize + "pt";
+            }
+        }
+
+        // 7. Reset font size back to 12pt
+        function resetFont() {
+            currentFontSize = 12;
+            para.style.fontSize = "12pt";
+        }
+
+        // 8. Change paragraph text color
+        function changeTextColor() {
+            para.style.color = "crimson";
+        }
+    </script>
+
+</body>
+
+</html>

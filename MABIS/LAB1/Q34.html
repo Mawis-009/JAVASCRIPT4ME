@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog Clock</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #29b6f6;
+            /* Light blue background */
+            font-family: Arial, sans-serif;
+        }
+
+        .clock {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background-color: #ffffff;
+            border: 10px solid #1a1a1a;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Center dot */
+        .clock::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #1a1a1a;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* Clock Numbers */
+        .number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            padding: 10px;
+            transform: rotate(calc(var(--i) * 30deg));
+        }
+
+        .number span {
+            display: inline-block;
+            transform: rotate(calc(var(--i) * -30deg));
+        }
+
+        /* Clock Hands */
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+        }
+
+        .hour {
+            width: 6px;
+            height: 70px;
+            background-color: #1a1a1a;
+            z-index: 3;
+        }
+
+        .minute {
+            width: 4px;
+            height: 100px;
+            background-color: #1a1a1a;
+            z-index: 4;
+        }
+
+        .second {
+            width: 2px;
+            height: 115px;
+            background-color: #d32f2f;
+            /* Red second hand */
+            z-index: 5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock">
+        <!-- Numbers 1 to 12 -->
+        <div class="number" style="--i:1"><span>1</span></div>
+        <div class="number" style="--i:2"><span>2</span></div>
+        <div class="number" style="--i:3"><span>3</span></div>
+        <div class="number" style="--i:4"><span>4</span></div>
+        <div class="number" style="--i:5"><span>5</span></div>
+        <div class="number" style="--i:6"><span>6</span></div>
+        <div class="number" style="--i:7"><span>7</span></div>
+        <div class="number" style="--i:8"><span>8</span></div>
+        <div class="number" style="--i:9"><span>9</span></div>
+        <div class="number" style="--i:10"><span>10</span></div>
+        <div class="number" style="--i:11"><span>11</span></div>
+        <div class="number" style="--i:12"><span>12</span></div>
+
+        <!-- Hands -->
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+    </div>
+
+    <script>
+        const hourHand = document.getElementById('hour');
+        const minuteHand = document.getElementById('minute');
+        const secondHand = document.getElementById('second');
+
+        function updateClock() {
+            const now = new Date();
+
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours();
+
+            // Calculate rotation angles
+            const secondDeg = (seconds / 60) * 360;
+            const minuteDeg = ((minutes + seconds / 60) / 60) * 360;
+            const hourDeg = (((hours % 12) + minutes / 60) / 12) * 360;
+
+            // Apply rotation
+            secondHand.style.transform = `translateX(-50%) rotate(${secondDeg}deg)`;
+            minuteHand.style.transform = `translateX(-50%) rotate(${minuteDeg}deg)`;
+            hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+        }
+
+        // Update immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+
+</html>

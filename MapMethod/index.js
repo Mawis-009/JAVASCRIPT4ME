@@ -11,8 +11,8 @@ console.log(newArr); // it is same like a forExah but it help to crate a new arr
 
 
 // filter method
-
-let krr = [1,2,3,4,5,6,7,8,9];
+hello 
+let krr = [2,4,3,4,3,6,7,8,9];
 
 newKrr = krr.filter((nee) =>{
     return nee % 2 === 0;
